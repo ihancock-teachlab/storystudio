@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Studio</title>
+<meta name="description" content="A writing studio for elementary students: personal narratives, how-to instructions, biographies and creative stories.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Lexend:wght@400;500;600&amp;family=Andika:wght@400;700&amp;family=Comic+Neue:wght@400;700&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=Patrick+Hand&amp;family=Literata:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#EEF2F8}
+a{color:#2448B8}a:hover{color:#16307F}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+.tool:hover{background:#E6ECF7}
+.pick:hover{border-color:#2448B8}
+.ss-ta::placeholder{color:#7A8296}
+.ss-title::placeholder{color:#9AA1B2}
+.leg{transform-box:fill-box;transform-origin:50% 0%}
+.walking .leg-a{animation:ssStep .34s ease-in-out infinite alternate}
+.walking .leg-b{animation:ssStep .34s ease-in-out infinite alternate-reverse}
+.walking .bob{animation:ssBob .17s ease-in-out infinite alternate}
+.chomp .headg{transform-box:view-box;transform-origin:88px 44px;animation:ssChomp .16s ease-in-out infinite alternate}
+.idle .bob{animation:ssBreathe 2.4s ease-in-out infinite alternate}
+@keyframes ssStep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes ssBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes ssBreathe{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes ssChomp{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
+@keyframes ssRip{0%{transform:rotate(0)}18%{transform:rotate(-5deg)}36%{transform:rotate(5deg)}54%{transform:rotate(-4deg) translateY(-2px)}72%{transform:rotate(3deg) translateY(-4px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{transform:rotate(-12deg) translate(-10px,-10px);clip-path:polygon(0 8%,14% 0,28% 12%,42% 0,58% 10%,72% 0,86% 12%,100% 4%,100% 92%,86% 100%,72% 88%,58% 100%,42% 90%,28% 100%,14% 88%,0 96%)}}
+@keyframes ssPrint{0%{opacity:.6}60%{opacity:.35}100%{opacity:0}}
+@keyframes ssScar{0%{opacity:.95}100%{opacity:0}}
+@keyframes ssPop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.walking .leg-a,.walking .leg-b,.walking .bob,.chomp .headg,.idle .bob{animation:none}}
+</style>
+</head>
+<body>
+<noscript>Story Studio needs JavaScript turned on.</noscript>
+<div id="app"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
